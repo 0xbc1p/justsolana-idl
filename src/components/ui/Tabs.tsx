@@ -20,18 +20,18 @@ export function Tabs({ items, defaultIndex = 0, variant = 'default' }: TabsProps
   const getTabListStyles = () => {
     switch (variant) {
       case 'pills':
-        return 'flex gap-2 p-1';
+        return 'flex gap-1.5 sm:gap-2 p-1 overflow-x-auto';
       case 'underline':
-        return 'flex gap-6 border-b border-[var(--color-border)]';
+        return 'flex gap-4 sm:gap-6 border-b border-[var(--color-border)] overflow-x-auto';
       default:
-        return 'flex p-1 gap-1 rounded-xl bg-[var(--color-deep)] border border-[var(--color-border)]';
+        return 'flex p-1 gap-1 rounded-xl bg-[var(--color-deep)] border border-[var(--color-border)] overflow-x-auto';
     }
   };
 
   const getTabStyles = (selected: boolean) => {
     const base = `
-      relative flex items-center gap-2 px-4 py-2.5
-      text-sm font-medium transition-all duration-200
+      relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5
+      text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap flex-shrink-0
       focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-neon-primary)]
     `;
 
@@ -91,7 +91,7 @@ export function Tabs({ items, defaultIndex = 0, variant = 'default' }: TabsProps
           </Tab>
         ))}
       </Tab.List>
-      <Tab.Panels className="mt-6">
+      <Tab.Panels className="mt-4 sm:mt-6">
         {items.map((item, index) => (
           <Tab.Panel
             key={index}

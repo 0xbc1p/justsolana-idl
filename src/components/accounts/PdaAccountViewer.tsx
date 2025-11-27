@@ -281,10 +281,10 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
 
   if (accountsWithSeeds.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500">
-        <KeyIcon className="h-12 w-12 mx-auto mb-3 opacity-50" />
-        <p>No PDA accounts found in this program's IDL</p>
-        <p className="text-sm mt-1">
+      <div className="text-center py-6 sm:py-8 text-gray-500">
+        <KeyIcon className="h-10 w-10 sm:h-12 sm:w-12 mx-auto mb-2 sm:mb-3 opacity-50" />
+        <p className="text-sm sm:text-base">No PDA accounts found in this program's IDL</p>
+        <p className="text-xs sm:text-sm mt-1">
           PDA seeds are defined in instruction accounts
         </p>
       </div>
@@ -292,19 +292,19 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Account Selector */}
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-2">
+        <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5 sm:mb-2">
           Select PDA Account
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {accountsWithSeeds.map((account) => (
             <button
               key={account.name}
               onClick={() => setSelectedAccount(account.name)}
               className={`
-                p-3 rounded-lg text-left transition-colors border
+                p-2.5 sm:p-3 rounded-lg text-left transition-colors border
                 ${
                   selectedAccount === account.name
                     ? 'bg-purple-500/20 border-purple-500/50'
@@ -312,11 +312,11 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
                 }
               `}
             >
-              <div className="flex items-center gap-2">
-                <KeyIcon className="h-4 w-4 text-purple-400" />
-                <span className="font-medium text-white">{account.name}</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <KeyIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-purple-400" />
+                <span className="font-medium text-white text-sm sm:text-base truncate">{account.name}</span>
                 {account.accountTypeName && (
-                  <span className="text-xs text-gray-500">
+                  <span className="text-[10px] sm:text-xs text-gray-500">
                     ({account.accountTypeName})
                   </span>
                 )}
@@ -326,7 +326,7 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
                   <span
                     key={i}
                     className={`
-                      text-xs px-1.5 py-0.5 rounded
+                      text-[10px] sm:text-xs px-1.5 py-0.5 rounded
                       ${
                         seed.kind === 'const'
                           ? 'bg-green-500/20 text-green-400'
@@ -339,7 +339,7 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
                 ))}
               </div>
               {account.isAutoDerivable && (
-                <span className="text-xs text-green-400 mt-1 block">
+                <span className="text-[10px] sm:text-xs text-green-400 mt-1 block">
                   ✓ Auto-derivable
                 </span>
               )}
@@ -350,19 +350,19 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
 
       {/* Selected Account Details */}
       {selectedAccountInfo && (
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {/* Seed Inputs */}
           {selectedAccountInfo.requiredInputs.length > 0 && (
-            <div className="p-4 rounded-lg bg-gray-800/50 space-y-4">
-              <h4 className="text-sm font-semibold text-gray-300">
+            <div className="p-3 sm:p-4 rounded-lg bg-gray-800/50 space-y-3 sm:space-y-4">
+              <h4 className="text-xs sm:text-sm font-semibold text-gray-300">
                 Seed Parameters
               </h4>
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {selectedAccountInfo.requiredInputs.map((seed) =>
                   renderSeedInput(seed)
                 )}
               </div>
-              <Button onClick={handleDerive} size="sm">
+              <Button onClick={handleDerive} size="sm" className="w-full sm:w-auto">
                 Derive PDA
               </Button>
             </div>
@@ -370,32 +370,34 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
 
           {/* Derived Address */}
           {derivedAddress && (
-            <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
-              <div className="flex items-start gap-3">
-                <CheckCircleIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+            <div className="p-3 sm:p-4 rounded-lg bg-green-500/10 border border-green-500/20">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <CheckCircleIcon className="h-4 w-4 sm:h-5 sm:w-5 text-green-500 flex-shrink-0 mt-0.5" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-green-400">
+                  <p className="text-xs sm:text-sm font-medium text-green-400">
                     PDA Derived Successfully
                   </p>
-                  <div className="mt-2 space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-gray-500">Address:</span>
-                      <code className="text-xs text-white font-mono bg-gray-800 px-2 py-1 rounded truncate">
-                        {derivedAddress}
-                      </code>
-                      <a
-                        href={getAccountExplorerUrl(currentNetwork.id, derivedAddress)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-purple-400 hover:text-purple-300"
-                      >
-                        <ArrowTopRightOnSquareIcon className="h-4 w-4" />
-                      </a>
+                  <div className="mt-1.5 sm:mt-2 space-y-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                      <span className="text-[10px] sm:text-xs text-gray-500">Address:</span>
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        <code className="text-[10px] sm:text-xs text-white font-mono bg-gray-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded truncate max-w-[200px] sm:max-w-none">
+                          {derivedAddress}
+                        </code>
+                        <a
+                          href={getAccountExplorerUrl(currentNetwork.id, derivedAddress)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-purple-400 hover:text-purple-300 flex-shrink-0"
+                        >
+                          <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                        </a>
+                      </div>
                     </div>
                     {derivedBump !== null && (
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-gray-500">Bump:</span>
-                        <code className="text-xs text-white font-mono bg-gray-800 px-2 py-1 rounded">
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="text-[10px] sm:text-xs text-gray-500">Bump:</span>
+                        <code className="text-[10px] sm:text-xs text-white font-mono bg-gray-800 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded">
                           {derivedBump}
                         </code>
                       </div>
@@ -405,9 +407,10 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
               </div>
 
               {/* Fetch Button */}
-              <div className="mt-4">
-                <Button onClick={handleFetch} isLoading={isLoading} size="sm">
-                  Fetch & Decode Account
+              <div className="mt-3 sm:mt-4">
+                <Button onClick={handleFetch} isLoading={isLoading} size="sm" className="w-full sm:w-auto">
+                  <span className="hidden sm:inline">Fetch & Decode Account</span>
+                  <span className="sm:hidden">Fetch Account</span>
                 </Button>
               </div>
             </div>
@@ -415,41 +418,41 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
 
           {/* Error */}
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-              <p className="text-sm text-red-400">{error}</p>
+            <div className="p-2.5 sm:p-3 rounded-lg bg-red-500/10 border border-red-500/20">
+              <p className="text-xs sm:text-sm text-red-400">{error}</p>
             </div>
           )}
 
           {/* Account Data */}
           {accountData && (
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {/* Basic Info */}
-              <div className="p-4 rounded-lg bg-gray-800/50 space-y-3">
-                <h4 className="text-sm font-semibold text-gray-300">
+              <div className="p-3 sm:p-4 rounded-lg bg-gray-800/50 space-y-2 sm:space-y-3">
+                <h4 className="text-xs sm:text-sm font-semibold text-gray-300">
                   Account Info
                 </h4>
-                <div className="grid grid-cols-2 gap-4 text-sm">
+                <div className="grid grid-cols-2 gap-2 sm:gap-4 text-xs sm:text-sm">
                   <div>
                     <span className="text-gray-500">Lamports:</span>
-                    <span className="ml-2 text-white font-mono">
+                    <span className="ml-1 sm:ml-2 text-white font-mono">
                       {accountData.lamports.toLocaleString()}
                     </span>
                   </div>
                   <div>
                     <span className="text-gray-500">SOL:</span>
-                    <span className="ml-2 text-white font-mono">
+                    <span className="ml-1 sm:ml-2 text-white font-mono">
                       {(accountData.lamports / 1e9).toFixed(9)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-gray-500">Data Size:</span>
-                    <span className="ml-2 text-white font-mono">
-                      {accountData.dataLength} bytes
+                    <span className="text-gray-500">Size:</span>
+                    <span className="ml-1 sm:ml-2 text-white font-mono">
+                      {accountData.dataLength}b
                     </span>
                   </div>
                   <div className="col-span-2">
                     <span className="text-gray-500">Owner:</span>
-                    <span className="ml-2 text-white font-mono text-xs break-all">
+                    <span className="ml-1 sm:ml-2 text-white font-mono text-[10px] sm:text-xs break-all">
                       {accountData.owner}
                     </span>
                   </div>
@@ -458,18 +461,18 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
 
               {/* Decoded Data */}
               {accountData.decoded && (
-                <div className="p-4 rounded-lg bg-gray-800/50 space-y-3">
-                  <h4 className="text-sm font-semibold text-gray-300">
+                <div className="p-3 sm:p-4 rounded-lg bg-gray-800/50 space-y-2 sm:space-y-3">
+                  <h4 className="text-xs sm:text-sm font-semibold text-gray-300">
                     Decoded Data
                   </h4>
-                  <div className="space-y-2">
+                  <div className="space-y-1 sm:space-y-2">
                     {Object.entries(accountData.decoded).map(([key, value]) => (
                       <div
                         key={key}
-                        className="flex justify-between items-start py-2 border-b border-gray-700 last:border-0"
+                        className="flex flex-col sm:flex-row sm:justify-between sm:items-start py-1.5 sm:py-2 border-b border-gray-700 last:border-0 gap-0.5 sm:gap-2"
                       >
-                        <span className="text-sm text-gray-400">{key}</span>
-                        <span className="text-sm text-white font-mono text-right max-w-[60%] break-all">
+                        <span className="text-xs sm:text-sm text-gray-400">{key}</span>
+                        <span className="text-xs sm:text-sm text-white font-mono sm:text-right max-w-full sm:max-w-[60%] break-all">
                           {formatValue(value)}
                         </span>
                       </div>
@@ -480,11 +483,11 @@ export function PdaAccountViewer({ idl, programAddress }: Props) {
 
               {/* Raw JSON if decoded */}
               {accountData.decoded && (
-                <details className="p-4 rounded-lg bg-gray-800/50">
-                  <summary className="text-sm font-semibold text-gray-300 cursor-pointer">
+                <details className="p-3 sm:p-4 rounded-lg bg-gray-800/50">
+                  <summary className="text-xs sm:text-sm font-semibold text-gray-300 cursor-pointer">
                     Raw JSON
                   </summary>
-                  <pre className="mt-3 text-xs text-gray-400 font-mono overflow-x-auto whitespace-pre-wrap">
+                  <pre className="mt-2 sm:mt-3 text-[10px] sm:text-xs text-gray-400 font-mono overflow-x-auto whitespace-pre-wrap">
                     {JSON.stringify(accountData.decoded, null, 2)}
                   </pre>
                 </details>

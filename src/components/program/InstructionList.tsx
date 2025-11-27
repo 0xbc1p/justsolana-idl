@@ -47,6 +47,8 @@ export function InstructionList({ idl, programAddress }: Props) {
             <InstructionCard
               key={instruction.name}
               instruction={instruction}
+              idl={idl}
+              programId={programAddress}
               types={idl.types}
               onExecute={executeInstruction}
               isLoading={isLoading}

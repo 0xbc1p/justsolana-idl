@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JustSolanaIDL
 
-## Getting Started
+> **Remix IDE for Solana** - Interact with Solana Anchor programs using IDL
 
-First, run the development server:
+[![Solana](https://img.shields.io/badge/Solana-black?logo=solana&logoColor=14F195)](https://solana.com)
+[![Anchor](https://img.shields.io/badge/Anchor-0.30+-blue)](https://www.anchor-lang.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## What is JustSolanaIDL?
+
+JustSolanaIDL is a web-based tool for Solana developers - similar to what [Remix IDE](https://remix.ethereum.org/) is for Ethereum. Load any Anchor program's IDL and instantly interact with it.
+
+**No code required. Just load IDL and execute.**
+
+## Features
+
+| Feature | Description |
+|---------|-------------|
+| **Load IDL** | Upload JSON, fetch from chain, or paste directly |
+| **Execute Instructions** | Auto-generated forms with type validation |
+| **Decode Accounts** | View and decode on-chain account data |
+| **Derive PDAs** | Automatic PDA derivation with seed detection |
+| **Multi-Network** | Mainnet, Devnet, or custom RPC |
+| **Wallet Support** | Phantom, Solflare, Backpack, etc. |
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to Use
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Connect** your Solana wallet
+2. **Load** IDL (upload file, fetch by address, or paste JSON)
+3. **Select** an instruction from the list
+4. **Fill** in accounts and arguments
+5. **Execute** and view transaction result
 
-## Learn More
+## Supported IDL Formats
 
-To learn more about Next.js, take a look at the following resources:
+- Anchor 0.30+ (new format with `address` field)
+- Legacy Anchor IDL (pre-0.30)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Frontend**: Next.js 14, React, TypeScript
+- **Styling**: Tailwind CSS
+- **Blockchain**: @solana/web3.js, @coral-xyz/anchor
+- **Wallet**: @solana/wallet-adapter-react
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy to Vercel with one click:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/0xbc1p/justsolana-idl)
+
+## Contributing
+
+Contributions are welcome! Feel free to open issues or submit PRs.
+
+## License
+
+MIT
+
+---
+
+### Tags
+
+`solana` `anchor` `idl` `remix-ide` `web3` `blockchain` `dapp` `smart-contract` `pda` `devtools` `solana-explorer` `anchor-idl` `program-debugger` `defi-tools` `solana-development`
+
+**Keywords**: Remix for Solana, Solana Remix IDE, Anchor IDL Explorer, Solana Program Interaction, Solana Contract Debugger, Web3 Developer Tools, Solana DApp Tools

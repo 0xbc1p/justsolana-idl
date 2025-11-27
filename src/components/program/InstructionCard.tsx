@@ -3,13 +3,15 @@
 import { useState } from 'react';
 import { Disclosure, Transition } from '@headlessui/react';
 import { ChevronDownIcon, CommandLineIcon, UserIcon, PencilSquareIcon, CubeIcon } from '@heroicons/react/24/outline';
-import { IdlInstruction, IdlTypeDef } from '@/types/idl';
+import { IdlInstruction, IdlTypeDef, AnchorIdl } from '@/types/idl';
 import { InstructionForm } from './InstructionForm';
 import { TransactionResult } from '@/types/program';
 import { flattenAccounts } from '@/lib/anchor/idl-parser';
 
 interface Props {
   instruction: IdlInstruction;
+  idl: AnchorIdl;
+  programId: string;
   types?: IdlTypeDef[];
   onExecute: (
     instructionName: string,
@@ -19,7 +21,7 @@ interface Props {
   isLoading: boolean;
 }
 
-export function InstructionCard({ instruction, types, onExecute, isLoading }: Props) {
+export function InstructionCard({ instruction, idl, programId, types, onExecute, isLoading }: Props) {
   const accounts = flattenAccounts(instruction.accounts);
   const signerCount = accounts.filter((a) => a.signer).length;
   const writableCount = accounts.filter((a) => a.writable).length;
@@ -122,6 +124,8 @@ export function InstructionCard({ instruction, types, onExecute, isLoading }: Pr
               )}
               <InstructionForm
                 instruction={instruction}
+                idl={idl}
+                programId={programId}
                 types={types}
                 onExecute={handleExecute}
                 isLoading={isLoading}

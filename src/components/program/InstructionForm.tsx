@@ -2,14 +2,19 @@
 
 import { useState, useMemo } from 'react';
 import { useWallet } from '@solana/wallet-adapter-react';
-import { IdlInstruction, IdlTypeDef, IdlInstructionAccount } from '@/types/idl';
+import { PublicKey } from '@solana/web3.js';
+import { IdlInstruction, IdlTypeDef, IdlInstructionAccount, AnchorIdl } from '@/types/idl';
 import { flattenAccounts, buildTypesMap } from '@/lib/anchor/idl-parser';
 import { Button } from '@/components/ui/Button';
 import { PubkeyInput } from '@/components/forms/PubkeyInput';
+import { PdaAccountInput } from '@/components/forms/PdaAccountInput';
+import { WellKnownAccountInput } from '@/components/forms/WellKnownAccountInput';
+import { FixedAddressDisplay } from '@/components/forms/FixedAddressDisplay';
 import { DynamicField } from '@/components/forms/DynamicField';
 import { TransactionResult } from '@/types/program';
 import { getExplorerUrl } from '@/config/networks';
 import { useNetworkStore } from '@/store/networkStore';
+import { getWellKnownAddress, isTokenProgram } from '@/lib/solana/well-known-accounts';
 import {
   ArrowTopRightOnSquareIcon,
   CheckCircleIcon,
@@ -21,6 +26,8 @@ import {
 
 interface Props {
   instruction: IdlInstruction;
+  idl: AnchorIdl;
+  programId: string;
   types?: IdlTypeDef[];
   onExecute: (
     accounts: Record<string, string>,
@@ -29,7 +36,7 @@ interface Props {
   isLoading: boolean;
 }
 
-export function InstructionForm({ instruction, types, onExecute, isLoading }: Props) {
+export function InstructionForm({ instruction, idl, programId, types, onExecute, isLoading }: Props) {
   const { publicKey } = useWallet();
   const { currentNetwork } = useNetworkStore();
   const [accounts, setAccounts] = useState<Record<string, string>>({});
@@ -42,6 +49,14 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
   );
 
   const typesMap = useMemo(() => buildTypesMap(types), [types]);
+
+  const programPubkey = useMemo(() => {
+    try {
+      return new PublicKey(programId);
+    } catch {
+      return null;
+    }
+  }, [programId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,20 +75,20 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
       {/* Accounts Section */}
       {flattenedAccounts.length > 0 && (
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           <div className="flex items-center gap-2">
             <CubeIcon className="h-4 w-4 text-[var(--color-neon-primary)]" />
             <h4 className="text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider">
               Accounts
             </h4>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {flattenedAccounts.map((account: IdlInstructionAccount) => (
-              <div key={account.name} className="space-y-2">
-                <div className="flex items-center gap-2">
+              <div key={account.name} className="space-y-1.5 sm:space-y-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                   {account.writable && (
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30">
                       writable
@@ -90,14 +105,40 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
                     </span>
                   )}
                 </div>
-                <PubkeyInput
-                  label={account.name}
-                  value={accounts[account.name] || ''}
-                  onChange={(v) => updateAccount(account.name, v)}
-                  showWalletButton={account.signer}
-                />
+                {account.address ? (
+                  /* Fixed address from IDL */
+                  <FixedAddressDisplay
+                    account={account}
+                    value={accounts[account.name] || account.address}
+                    onChange={(v) => updateAccount(account.name, v)}
+                  />
+                ) : account.pda && programPubkey ? (
+                  <PdaAccountInput
+                    account={account}
+                    instruction={instruction}
+                    idl={idl}
+                    programId={programPubkey}
+                    value={accounts[account.name] || ''}
+                    onChange={(v) => updateAccount(account.name, v)}
+                    argValues={args}
+                    accountValues={accounts}
+                  />
+                ) : getWellKnownAddress(account.name) || isTokenProgram(account.name) ? (
+                  <WellKnownAccountInput
+                    account={account}
+                    value={accounts[account.name] || ''}
+                    onChange={(v) => updateAccount(account.name, v)}
+                  />
+                ) : (
+                  <PubkeyInput
+                    label={account.name}
+                    value={accounts[account.name] || ''}
+                    onChange={(v) => updateAccount(account.name, v)}
+                    showWalletButton={account.signer}
+                  />
+                )}
                 {account.docs && account.docs.length > 0 && (
-                  <p className="text-xs text-[var(--color-text-dim)] pl-1">
+                  <p className="text-[10px] sm:text-xs text-[var(--color-text-dim)] pl-1">
                     {account.docs.join(' ')}
                   </p>
                 )}
@@ -109,14 +150,14 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
 
       {/* Arguments Section */}
       {instruction.args.length > 0 && (
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           <div className="flex items-center gap-2">
             <VariableIcon className="h-4 w-4 text-emerald-400" />
             <h4 className="text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider">
               Arguments
             </h4>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {instruction.args.map((arg) => (
               <DynamicField
                 key={arg.name}
@@ -132,21 +173,22 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
       )}
 
       {/* Submit Button */}
-      <div className="pt-5 border-t border-[var(--color-border)]">
+      <div className="pt-4 sm:pt-5 border-t border-[var(--color-border)]">
         <Button
           type="submit"
           isLoading={isLoading}
           disabled={!publicKey}
-          className="w-full"
+          className="w-full text-sm sm:text-base"
           glow={!!publicKey}
         >
           {!publicKey ? (
             <>
               <WalletIcon className="h-4 w-4 mr-2" />
-              Connect Wallet to Execute
+              <span className="hidden sm:inline">Connect Wallet to Execute</span>
+              <span className="sm:hidden">Connect Wallet</span>
             </>
           ) : (
-            'Execute Instruction'
+            <span>Execute</span>
           )}
         </Button>
       </div>
@@ -154,25 +196,25 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
       {/* Result */}
       {result && (
         <div
-          className={`p-4 rounded-xl animate-slide-up ${
+          className={`p-3 sm:p-4 rounded-xl animate-slide-up ${
             result.status === 'success'
               ? 'bg-emerald-500/10 border border-emerald-500/30'
               : 'bg-[var(--color-error)]/10 border border-[var(--color-error)]/30'
           }`}
         >
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-2 sm:gap-3">
             {result.status === 'success' ? (
-              <div className="p-1.5 rounded-lg bg-emerald-500/20">
-                <CheckCircleIcon className="h-5 w-5 text-emerald-400" />
+              <div className="p-1 sm:p-1.5 rounded-lg bg-emerald-500/20 flex-shrink-0">
+                <CheckCircleIcon className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" />
               </div>
             ) : (
-              <div className="p-1.5 rounded-lg bg-[var(--color-error)]/20">
-                <XCircleIcon className="h-5 w-5 text-[var(--color-error)]" />
+              <div className="p-1 sm:p-1.5 rounded-lg bg-[var(--color-error)]/20 flex-shrink-0">
+                <XCircleIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--color-error)]" />
               </div>
             )}
             <div className="flex-1 min-w-0">
               <p
-                className={`text-sm font-medium ${
+                className={`text-xs sm:text-sm font-medium ${
                   result.status === 'success' ? 'text-emerald-400' : 'text-[var(--color-error)]'
                 }`}
               >
@@ -183,14 +225,14 @@ export function InstructionForm({ instruction, types, onExecute, isLoading }: Pr
                   href={getExplorerUrl(currentNetwork.id, result.signature)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-[var(--color-neon-primary)] hover:text-[var(--color-neon-secondary)] flex items-center gap-1 mt-2 font-mono"
+                  className="text-[10px] sm:text-xs text-[var(--color-neon-primary)] hover:text-[var(--color-neon-secondary)] flex items-center gap-1 mt-1.5 sm:mt-2 font-mono"
                 >
                   <span className="truncate">{result.signature}</span>
                   <ArrowTopRightOnSquareIcon className="h-3 w-3 flex-shrink-0" />
                 </a>
               )}
               {result.error && (
-                <p className="text-xs text-[var(--color-error)] mt-2 font-mono">{result.error}</p>
+                <p className="text-[10px] sm:text-xs text-[var(--color-error)] mt-1.5 sm:mt-2 font-mono break-all">{result.error}</p>
               )}
             </div>
           </div>

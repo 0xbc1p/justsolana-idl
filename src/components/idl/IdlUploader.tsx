@@ -81,13 +81,13 @@ export function IdlUploader({ onIdlLoaded }: Props) {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       <div
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         className={`
-          relative border-2 border-dashed rounded-xl p-8 text-center
+          relative border-2 border-dashed rounded-xl p-5 sm:p-8 text-center
           transition-all duration-300 cursor-pointer group
           ${
             isDragging
@@ -102,26 +102,26 @@ export function IdlUploader({ onIdlLoaded }: Props) {
           onChange={handleInputChange}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         />
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-3 sm:gap-4">
           <div className={`
-            p-4 rounded-2xl transition-all duration-300
+            p-3 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300
             ${isDragging
               ? 'bg-[var(--color-neon-primary)]/20 scale-110'
               : 'bg-[var(--color-surface)] group-hover:bg-[var(--color-elevated)]'
             }
           `}>
             {isDragging ? (
-              <CheckCircleIcon className="h-8 w-8 text-[var(--color-neon-primary)]" />
+              <CheckCircleIcon className="h-6 w-6 sm:h-8 sm:w-8 text-[var(--color-neon-primary)]" />
             ) : (
-              <ArrowUpTrayIcon className="h-8 w-8 text-[var(--color-text-muted)] group-hover:text-[var(--color-neon-primary)] transition-colors" />
+              <ArrowUpTrayIcon className="h-6 w-6 sm:h-8 sm:w-8 text-[var(--color-text-muted)] group-hover:text-[var(--color-neon-primary)] transition-colors" />
             )}
           </div>
           <div>
-            <p className="text-sm text-[var(--color-text-secondary)]">
+            <p className="text-xs sm:text-sm text-[var(--color-text-secondary)]">
               <span className="font-medium text-[var(--color-neon-primary)]">Click to upload</span>
-              {' '}or drag and drop
+              <span className="hidden sm:inline">{' '}or drag and drop</span>
             </p>
-            <p className="text-xs text-[var(--color-text-dim)] mt-1.5 font-mono">
+            <p className="text-[10px] sm:text-xs text-[var(--color-text-dim)] mt-1 sm:mt-1.5 font-mono">
               .json • IDL file from Anchor build
             </p>
           </div>
@@ -129,8 +129,8 @@ export function IdlUploader({ onIdlLoaded }: Props) {
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-[var(--color-error)]/10 border border-[var(--color-error)]/20 animate-slide-up">
-          <p className="text-sm text-[var(--color-error)] flex items-center gap-2">
+        <div className="p-2.5 sm:p-3 rounded-lg bg-[var(--color-error)]/10 border border-[var(--color-error)]/20 animate-slide-up">
+          <p className="text-xs sm:text-sm text-[var(--color-error)] flex items-center gap-2">
             <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
             </svg>

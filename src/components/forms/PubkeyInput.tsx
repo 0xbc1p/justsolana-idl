@@ -47,7 +47,7 @@ export function PubkeyInput({
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
         <div className="flex-1">
           <Input
             label={label}
@@ -62,10 +62,10 @@ export function PubkeyInput({
           <button
             type="button"
             onClick={handleUseWallet}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[var(--color-surface)] hover:bg-[var(--color-elevated)] text-[var(--color-neon-primary)] rounded-lg border border-[var(--color-border)] hover:border-[var(--color-neon-primary)]/30 transition-all mt-6"
+            className="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 text-[10px] sm:text-xs font-medium bg-[var(--color-surface)] hover:bg-[var(--color-elevated)] text-[var(--color-neon-primary)] rounded-lg border border-[var(--color-border)] hover:border-[var(--color-neon-primary)]/30 transition-all sm:mt-6 w-full sm:w-auto"
           >
             <WalletIcon className="h-3.5 w-3.5" />
-            Use Wallet
+            <span className="hidden xs:inline">Use </span>Wallet
           </button>
         )}
       </div>
